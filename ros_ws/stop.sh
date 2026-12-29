@@ -2,11 +2,12 @@
 # Stop the ROS stack on this machine and clean Fast DDS shared memory: ros_ws/stop.sh
 #
 # Stops this user's ROS processes (ros2 launch/run, the nodes under /opt/ros and any ros_ws/install, rviz) that run on
-# ROS domain $STOP_DOMAIN (default: this shell's ROS_DOMAIN_ID, the one start.sh ran with), so a stack on another
+# ROS domain $STOP_DOMAIN (default: the domain of WAFFLE_NAME, else this shell's ROS_DOMAIN_ID), so a stack on another
 # domain (e.g. an Isaac sim) is left alone.
 # Launches get SIGINT first so they shut their nodes down; whatever is left gets SIGTERM, then SIGKILL. Then the CLI
 # daemon is stopped and `fastdds shm clean` removes the shared memory files no live process uses any more (a killed
 # node leaves them in /dev/shm, and stale ones can keep new nodes on this machine from talking over SHM).
+source "$(dirname "${BASH_SOURCE[0]}")/env.sh" || exit 1
 STOP_DOMAIN="${STOP_DOMAIN:-${ROS_DOMAIN_ID:-0}}"
 ROS_CMD='/opt/ros/|/ros_ws/install/|ros2cli|/bin/ros2 |rviz2'
 
@@ -40,7 +41,6 @@ if ! wait_gone 10; then
   fi
 fi
 
-source /opt/ros/lyrical/setup.bash
 ROS_DOMAIN_ID=$STOP_DOMAIN ros2 daemon stop > /dev/null 2>&1
 fastdds shm clean > /dev/null 2>&1
 
