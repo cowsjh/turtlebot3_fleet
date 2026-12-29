@@ -1,6 +1,6 @@
 # firmware
 
-실물 OpenCR에 펌웨어를 올린다. 펌웨어 소스는 이 폴더에 있다: `vendor/`(ROBOTIS 원본, 고치지 않음)와 `waffle.patch`(우리 수정). `flash.sh`가 원본에 패치를 적용해 빌드한다. sim 브랜치의 가상 OpenCR도 같은 소스를 빌드하므로 실물과 가상 보드가 같은 펌웨어를 돈다. 펌웨어를 고칠 때는 `vendor/`가 아니라 `waffle.patch`를 고친다. 빌드 전에 vendored 소스가 바뀌지 않았는지 `VENDOR.sha256`으로 확인한다.
+실물 OpenCR에 펌웨어를 올린다. 펌웨어 소스는 이 폴더에 있다: `vendor/`(ROBOTIS 원본, 고치지 않음)와 `waffle.patch`(우리 수정). `flash.sh`가 원본에 패치를 적용해 빌드한다. 펌웨어를 고칠 때는 `vendor/`가 아니라 `waffle.patch`를 고친다. 빌드 전에 vendored 소스가 바뀌지 않았는지 `VENDOR.sha256`으로 확인한다.
 
 ## 준비 (처음 한 번)
 
@@ -25,13 +25,13 @@ arduino-cli core install OpenCR:OpenCR@1.5.3
 IMU_ACC_BIAS="x y z" firmware/flash.sh /dev/ttyACM0
 ```
 
-업로드하는 동안 서보 torque가 풀려 팔이 처진다. 팔을 받쳐 두거나 stow 자세로 내려 둔다.
+업로드하는 동안 바퀴 torque가 풀린다. 로봇을 평평한 곳에 둔다.
 
 ## IMU 보정
 
 펌웨어는 gyro만 스스로 보정하고 가속도 offset은 보정하지 않는다. 그래서 `flash.sh`가 빌드할 때 `IMU_ACC_BIAS`(x y z, ADC count)를 넣어 펌웨어에서 빼게 했다.
 
-**기본값 `262 -144 1058`은 송정혁 로봇의 OpenCR 보드에서 잰 값이다.** 보드마다 offset이 다르므로, 다른 보드는 아래 순서로 직접 재서 넣는다. `IMU_ACC_BIAS`를 안 주면 기본값이 들어가 다른 보드에서는 오히려 틀어진다.
+**기본값 `262 -144 1058`은 로봇 한 대의 OpenCR 보드에서 잰 값이다.** 보드마다 offset이 다르므로, 다른 보드는 아래 순서로 직접 재서 넣는다. `IMU_ACC_BIAS`를 안 주면 기본값이 들어가 다른 보드에서는 오히려 틀어진다.
 
 ### 재는 법
 
@@ -77,4 +77,4 @@ print(len(a), np.mean(a, axis=0))"
 | --- | --- |
 | 서보 갱신 10 ms(원본 20 ms), 전류·속도·위치를 sync read 한 번으로 | `waffle.patch` |
 | 가속도 offset 보정 | `waffle.patch`(hook), `flash.sh`의 `IMU_ACC_BIAS`(값) |
-| 부팅 멜로디 끔, 12 V를 끌 때 저전압 경고음 끔 | `flash.sh`(실물만) |
+| 부팅 멜로디 끔, 12 V를 끌 때 저전압 경고음 끔 | `flash.sh` |
