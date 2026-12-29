@@ -34,7 +34,7 @@ feat(ros_ws): add start/stop scripts
 
 바뀐 곳을 쓴다. 여러 곳이면 생략한다.
 
-`firmware`, `ros_ws`, `bringup`, `nav2`, `hardware`, `description`, `maps`
+`firmware`, `ros_ws`, `bringup`, `nav2`, `hardware`, `description`, `maps`, `sim`
 
 ## 규칙
 

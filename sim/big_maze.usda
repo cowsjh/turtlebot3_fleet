@@ -1,0 +1,66 @@
+#usda 1.0
+(
+    defaultPrim = "World"
+    doc = "The 3.8 x 4.5 m lab maze. The world frame is the map frame of maps/arena_1216_final.yaml, so a world pose is a Nav2 pose. sim/run.py adds the robots."
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+def Xform "World"
+{
+    def PhysicsScene "Physics" (
+        prepend apiSchemas = ["PhysxSceneAPI"]
+    )
+    {
+        uint physxScene:timeStepsPerSecond = 200
+    }
+
+    def DomeLight "Light"
+    {
+        float inputs:intensity = 1000
+    }
+
+    def Mesh "Floor" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        float3[] extent = [(-5, -5, 0), (5, 5, 0)]
+        int[] faceVertexCounts = [4]
+        int[] faceVertexIndices = [0, 1, 2, 3]
+        normal3f[] normals = [(0, 0, 1), (0, 0, 1), (0, 0, 1), (0, 0, 1)]
+        point3f[] points = [(-5, -5, 0), (5, -5, 0), (5, 5, 0), (-5, 5, 0)]
+        color3f[] primvars:displayColor = [(0.35, 0.35, 0.37)]
+        uniform token subdivisionScheme = "none"
+        double3 xformOp:translate = (2, 1.5, 0)
+        uniform token[] xformOpOrder = ["xformOp:translate"]
+    }
+
+    def Plane "FloorCollision" (
+        prepend apiSchemas = ["PhysicsCollisionAPI", "MaterialBindingAPI"]
+    )
+    {
+        uniform token axis = "Z"
+        rel material:binding:physics = </World/FloorMaterial>
+        uniform token purpose = "guide"
+    }
+
+    def Material "FloorMaterial" (
+        prepend apiSchemas = ["PhysicsMaterialAPI", "PhysxMaterialAPI"]
+    )
+    {
+        float physics:dynamicFriction = 0.7
+        float physics:restitution = 0.02
+        float physics:staticFriction = 0.85
+        uniform token physxMaterial:restitutionCombineMode = "min"
+    }
+
+    # South-west corner post of the maze in the map frame. Wall fit against the map: 2 cm on average.
+    def "Maze" (
+        prepend payload = @./assets/big_maze.usda@
+    )
+    {
+        double3 xformOp:translate = (4.31, -0.38, 0)
+        double xformOp:rotateZ = 90
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ"]
+    }
+}

@@ -1,0 +1,1701 @@
+#usda 1.0
+(
+    defaultPrim = "maze"
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+def Xform "maze" (
+    kind = "component"
+    prepend references = @./geo/big_maze_geo.usd@
+)
+{
+    def Scope "Looks"
+    {
+        def Material "wall" (
+            apiSchemas = ["MaterialXConfigAPI"]
+        )
+        {
+            string config:mtlx:version = "1.39"
+            token outputs:mtlx:displacement.connect = </maze/Looks/wall/mtlxdisplacement.outputs:out>
+            token outputs:mtlx:surface.connect = </maze/Looks/wall/mtlxstandard_surface.outputs:out>
+            token outputs:surface.connect = </maze/Looks/wall/mtlxstandard_preview.outputs:surface>
+
+            def Shader "mtlxstandard_surface" (
+                apiSchemas = ["NodeGraphNodeAPI"]
+            )
+            {
+                uniform token info:id = "ND_standard_surface_surfaceshader"
+                float inputs:base (
+                    customData = {
+                        dictionary HoudiniPreviewTags = {
+                            double default_value = 1
+                            string ogl_diff_intensity = "1"
+                        }
+                    }
+                )
+                color3f inputs:base_color = (0.1531, 0.1949, 0.2529) (
+                    customData = {
+                        dictionary HoudiniPreviewTags = {
+                            double3 default_value = (0.8, 0.8, 0.8)
+                            string ogl_diff = "1"
+                        }
+                    }
+                )
+                float inputs:coat (
+                    customData = {
+                        dictionary HoudiniPreviewTags = {
+                            double default_value = 0
+                            string ogl_coat_intensity = "1"
+                        }
+                    }
+                )
+                float inputs:coat_roughness (
+                    customData = {
+                        dictionary HoudiniPreviewTags = {
+                            double default_value = 0.1
+                            string ogl_coat_rough = "1"
+                        }
+                    }
+                )
+                float inputs:emission (
+                    customData = {
+                        dictionary HoudiniPreviewTags = {
+                            double default_value = 0
+                            string ogl_emit_intensity = "1"
+                        }
+                    }
+                )
+                color3f inputs:emission_color (
+                    customData = {
+                        dictionary HoudiniPreviewTags = {
+                            double3 default_value = (1, 1, 1)
+                            string ogl_emit = "1"
+                        }
+                    }
+                )
+                float inputs:metalness (
+                    customData = {
+                        dictionary HoudiniPreviewTags = {
+                            double default_value = 0
+                            string ogl_metallic = "1"
+                        }
+                    }
+                )
+                float inputs:specular (
+                    customData = {
+                        dictionary HoudiniPreviewTags = {
+                            double default_value = 1
+                            string ogl_spec_intensity = "1"
+                        }
+                    }
+                )
+                color3f inputs:specular_color (
+                    customData = {
+                        dictionary HoudiniPreviewTags = {
+                            double3 default_value = (1, 1, 1)
+                            string ogl_spec = "1"
+                        }
+                    }
+                )
+                float inputs:specular_IOR (
+                    customData = {
+                        dictionary HoudiniPreviewTags = {
+                            double default_value = 1.5
+                            string ogl_ior = "1"
+                        }
+                    }
+                )
+                float inputs:specular_roughness = 0.065 (
+                    customData = {
+                        dictionary HoudiniPreviewTags = {
+                            double default_value = 0.2
+                            string ogl_rough = "1"
+                        }
+                    }
+                )
+                float inputs:transmission (
+                    customData = {
+                        dictionary HoudiniPreviewTags = {
+                            double default_value = 0
+                            string ogl_transparency = "1"
+                        }
+                    }
+                )
+                token outputs:out
+                uniform float2 ui:nodegraph:node:pos = (-0.2883, 0.0376)
+            }
+
+            def Shader "mtlxdisplacement" (
+                apiSchemas = ["NodeGraphNodeAPI"]
+            )
+            {
+                uniform token info:id = "ND_displacement_float"
+                token outputs:out
+                uniform float2 ui:nodegraph:node:pos = (-0.2883, -2.4334)
+            }
+
+            def Shader "mtlxstandard_preview" (
+                customData = {
+                    bool HoudiniIsAutoCreatedShader = 1
+                }
+            )
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                float inputs:clearcoatRoughness = 0.1
+                color3f inputs:diffuseColor = (0.0611, 0.0807, 0.163)
+                float inputs:roughness = 0.02
+                color3f inputs:specularColor = (1, 1, 1)
+                token outputs:surface
+            }
+        }
+
+        def Material "PLA" (
+            apiSchemas = ["MaterialXConfigAPI"]
+        )
+        {
+            string config:mtlx:version = "1.39"
+            token outputs:mtlx:displacement.connect = </maze/Looks/PLA/mtlxdisplacement.outputs:out>
+            token outputs:mtlx:surface.connect = </maze/Looks/PLA/mtlxstandard_surface.outputs:out>
+            token outputs:surface.connect = </maze/Looks/PLA/mtlxstandard_preview.outputs:surface>
+
+            def Shader "mtlxpower1" (
+                apiSchemas = ["NodeGraphNodeAPI", "MaterialBindingAPI"]
+            )
+            {
+                uniform token info:id = "ND_power_color3"
+                color3f inputs:in1 = (0.0353, 0.1608, 0.5373)
+                color3f inputs:in2 = (1, 1, 1)
+                rel material:binding = </maze/Looks/PLA>
+                color3f outputs:out
+                uniform float2 ui:nodegraph:node:pos = (-12.3929, 8.25816)
+            }
+
+            def Shader "mtlxstandard_surface" (
+                apiSchemas = ["NodeGraphNodeAPI", "MaterialBindingAPI"]
+            )
+            {
+                uniform token info:id = "ND_standard_surface_surfaceshader"
+                float inputs:base (
+                    customData = {
+                        dictionary HoudiniPreviewTags = {
+                            double default_value = 1
+                            string ogl_diff_intensity = "1"
+                        }
+                    }
+                )
+                color3f inputs:base_color = (0, 0, 0.5) (
+                    customData = {
+                        dictionary HoudiniPreviewTags = {
+                            double3 default_value = (0.8, 0.8, 0.8)
+                            string ogl_diff = "1"
+                        }
+                    }
+                )
+                color3f inputs:base_color.connect = </maze/Looks/PLA/mtlxpower1.outputs:out>
+                float inputs:coat (
+                    customData = {
+                        dictionary HoudiniPreviewTags = {
+                            double default_value = 0
+                            string ogl_coat_intensity = "1"
+                        }
+                    }
+                )
+                float inputs:coat_roughness (
+                    customData = {
+                        dictionary HoudiniPreviewTags = {
+                            double default_value = 0.1
+                            string ogl_coat_rough = "1"
+                        }
+                    }
+                )
+                float inputs:emission (
+                    customData = {
+                        dictionary HoudiniPreviewTags = {
+                            double default_value = 0
+                            string ogl_emit_intensity = "1"
+                        }
+                    }
+                )
+                color3f inputs:emission_color (
+                    customData = {
+                        dictionary HoudiniPreviewTags = {
+                            double3 default_value = (1, 1, 1)
+                            string ogl_emit = "1"
+                        }
+                    }
+                )
+                float inputs:metalness (
+                    customData = {
+                        dictionary HoudiniPreviewTags = {
+                            double default_value = 0
+                            string ogl_metallic = "1"
+                        }
+                    }
+                )
+                float inputs:specular (
+                    customData = {
+                        dictionary HoudiniPreviewTags = {
+                            double default_value = 1
+                            string ogl_spec_intensity = "1"
+                        }
+                    }
+                )
+                color3f inputs:specular_color (
+                    customData = {
+                        dictionary HoudiniPreviewTags = {
+                            double3 default_value = (1, 1, 1)
+                            string ogl_spec = "1"
+                        }
+                    }
+                )
+                float inputs:specular_IOR (
+                    customData = {
+                        dictionary HoudiniPreviewTags = {
+                            double default_value = 1.5
+                            string ogl_ior = "1"
+                        }
+                    }
+                )
+                float inputs:specular_roughness (
+                    customData = {
+                        dictionary HoudiniPreviewTags = {
+                            double default_value = 0.2
+                            string ogl_rough = "1"
+                        }
+                    }
+                )
+                float inputs:transmission (
+                    customData = {
+                        dictionary HoudiniPreviewTags = {
+                            double default_value = 0
+                            string ogl_transparency = "1"
+                        }
+                    }
+                )
+                rel material:binding = </maze/Looks/PLA>
+                token outputs:out
+                uniform float2 ui:nodegraph:node:pos = (-9.73701, 9.42316)
+            }
+
+            def Shader "mtlxdisplacement" (
+                apiSchemas = ["NodeGraphNodeAPI", "MaterialBindingAPI"]
+            )
+            {
+                uniform token info:id = "ND_displacement_float"
+                rel material:binding = </maze/Looks/PLA>
+                token outputs:out
+                uniform float2 ui:nodegraph:node:pos = (-9.73701, 5.13069)
+            }
+
+            def Shader "mtlxstandard_preview" (
+                apiSchemas = ["MaterialBindingAPI"]
+                customData = {
+                    bool HoudiniIsAutoCreatedShader = 1
+                }
+            )
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                float inputs:clearcoatRoughness = 0.1
+                color3f inputs:diffuseColor = (0, 0, 0.5)
+                float inputs:roughness = 0.2
+                color3f inputs:specularColor = (1, 1, 1)
+                rel material:binding = </maze/Looks/PLA>
+                token outputs:surface
+            }
+        }
+
+        def Material "profile" (
+            apiSchemas = ["MaterialXConfigAPI"]
+        )
+        {
+            string config:mtlx:version = "1.39"
+            token outputs:mtlx:displacement.connect = </maze/Looks/profile/mtlxdisplacement.outputs:out>
+            token outputs:mtlx:surface.connect = </maze/Looks/profile/mtlxstandard_surface.outputs:out>
+            token outputs:surface.connect = </maze/Looks/profile/mtlxstandard_preview.outputs:surface>
+
+            def Shader "mtlxstandard_surface" (
+                apiSchemas = ["NodeGraphNodeAPI"]
+            )
+            {
+                uniform token info:id = "ND_standard_surface_surfaceshader"
+                float inputs:base (
+                    customData = {
+                        dictionary HoudiniPreviewTags = {
+                            double default_value = 1
+                            string ogl_diff_intensity = "1"
+                        }
+                    }
+                )
+                color3f inputs:base_color = (0.6667, 0.6667, 0.6667) (
+                    customData = {
+                        dictionary HoudiniPreviewTags = {
+                            double3 default_value = (0.8, 0.8, 0.8)
+                            string ogl_diff = "1"
+                        }
+                    }
+                )
+                float inputs:coat (
+                    customData = {
+                        dictionary HoudiniPreviewTags = {
+                            double default_value = 0
+                            string ogl_coat_intensity = "1"
+                        }
+                    }
+                )
+                float inputs:coat_roughness (
+                    customData = {
+                        dictionary HoudiniPreviewTags = {
+                            double default_value = 0.1
+                            string ogl_coat_rough = "1"
+                        }
+                    }
+                )
+                float inputs:emission (
+                    customData = {
+                        dictionary HoudiniPreviewTags = {
+                            double default_value = 0
+                            string ogl_emit_intensity = "1"
+                        }
+                    }
+                )
+                color3f inputs:emission_color (
+                    customData = {
+                        dictionary HoudiniPreviewTags = {
+                            double3 default_value = (1, 1, 1)
+                            string ogl_emit = "1"
+                        }
+                    }
+                )
+                float inputs:metalness = 0.847 (
+                    customData = {
+                        dictionary HoudiniPreviewTags = {
+                            double default_value = 0
+                            string ogl_metallic = "1"
+                        }
+                    }
+                )
+                float inputs:specular (
+                    customData = {
+                        dictionary HoudiniPreviewTags = {
+                            double default_value = 1
+                            string ogl_spec_intensity = "1"
+                        }
+                    }
+                )
+                color3f inputs:specular_color (
+                    customData = {
+                        dictionary HoudiniPreviewTags = {
+                            double3 default_value = (1, 1, 1)
+                            string ogl_spec = "1"
+                        }
+                    }
+                )
+                float inputs:specular_IOR (
+                    customData = {
+                        dictionary HoudiniPreviewTags = {
+                            double default_value = 1.5
+                            string ogl_ior = "1"
+                        }
+                    }
+                )
+                float inputs:specular_roughness (
+                    customData = {
+                        dictionary HoudiniPreviewTags = {
+                            double default_value = 0.2
+                            string ogl_rough = "1"
+                        }
+                    }
+                )
+                float inputs:transmission (
+                    customData = {
+                        dictionary HoudiniPreviewTags = {
+                            double default_value = 0
+                            string ogl_transparency = "1"
+                        }
+                    }
+                )
+                token outputs:out
+                uniform float2 ui:nodegraph:node:pos = (-0.2883, 0.0376)
+            }
+
+            def Shader "mtlxdisplacement" (
+                apiSchemas = ["NodeGraphNodeAPI"]
+            )
+            {
+                uniform token info:id = "ND_displacement_float"
+                token outputs:out
+                uniform float2 ui:nodegraph:node:pos = (-0.2883, -2.4334)
+            }
+
+            def Shader "mtlxstandard_preview" (
+                customData = {
+                    bool HoudiniIsAutoCreatedShader = 1
+                }
+            )
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                float inputs:clearcoatRoughness = 0.1
+                color3f inputs:diffuseColor = (0.6667, 0.6667, 0.6667)
+                float inputs:metallic = 0.847
+                float inputs:roughness = 0.2
+                color3f inputs:specularColor = (1, 1, 1)
+                token outputs:surface
+            }
+        }
+
+        def Material "steel" (
+            apiSchemas = ["MaterialXConfigAPI"]
+        )
+        {
+            string config:mtlx:version = "1.39"
+            token outputs:mtlx:displacement.connect = </maze/Looks/steel/mtlxdisplacement.outputs:out>
+            token outputs:mtlx:surface.connect = </maze/Looks/steel/mtlxstandard_surface.outputs:out>
+            token outputs:surface.connect = </maze/Looks/steel/mtlxstandard_preview.outputs:surface>
+
+            def Shader "mtlxstandard_surface" (
+                apiSchemas = ["NodeGraphNodeAPI"]
+            )
+            {
+                uniform token info:id = "ND_standard_surface_surfaceshader"
+                float inputs:base (
+                    customData = {
+                        dictionary HoudiniPreviewTags = {
+                            double default_value = 1
+                            string ogl_diff_intensity = "1"
+                        }
+                    }
+                )
+                color3f inputs:base_color = (1, 1, 1) (
+                    customData = {
+                        dictionary HoudiniPreviewTags = {
+                            double3 default_value = (0.8, 0.8, 0.8)
+                            string ogl_diff = "1"
+                        }
+                    }
+                )
+                float inputs:coat (
+                    customData = {
+                        dictionary HoudiniPreviewTags = {
+                            double default_value = 0
+                            string ogl_coat_intensity = "1"
+                        }
+                    }
+                )
+                float inputs:coat_roughness (
+                    customData = {
+                        dictionary HoudiniPreviewTags = {
+                            double default_value = 0.1
+                            string ogl_coat_rough = "1"
+                        }
+                    }
+                )
+                float inputs:emission (
+                    customData = {
+                        dictionary HoudiniPreviewTags = {
+                            double default_value = 0
+                            string ogl_emit_intensity = "1"
+                        }
+                    }
+                )
+                color3f inputs:emission_color (
+                    customData = {
+                        dictionary HoudiniPreviewTags = {
+                            double3 default_value = (1, 1, 1)
+                            string ogl_emit = "1"
+                        }
+                    }
+                )
+                float inputs:metalness = 0.9 (
+                    customData = {
+                        dictionary HoudiniPreviewTags = {
+                            double default_value = 0
+                            string ogl_metallic = "1"
+                        }
+                    }
+                )
+                float inputs:specular (
+                    customData = {
+                        dictionary HoudiniPreviewTags = {
+                            double default_value = 1
+                            string ogl_spec_intensity = "1"
+                        }
+                    }
+                )
+                color3f inputs:specular_color (
+                    customData = {
+                        dictionary HoudiniPreviewTags = {
+                            double3 default_value = (1, 1, 1)
+                            string ogl_spec = "1"
+                        }
+                    }
+                )
+                float inputs:specular_IOR (
+                    customData = {
+                        dictionary HoudiniPreviewTags = {
+                            double default_value = 1.5
+                            string ogl_ior = "1"
+                        }
+                    }
+                )
+                float inputs:specular_roughness (
+                    customData = {
+                        dictionary HoudiniPreviewTags = {
+                            double default_value = 0.2
+                            string ogl_rough = "1"
+                        }
+                    }
+                )
+                float inputs:transmission (
+                    customData = {
+                        dictionary HoudiniPreviewTags = {
+                            double default_value = 0
+                            string ogl_transparency = "1"
+                        }
+                    }
+                )
+                token outputs:out
+                uniform float2 ui:nodegraph:node:pos = (-0.2883, 0.0376)
+            }
+
+            def Shader "mtlxdisplacement" (
+                apiSchemas = ["NodeGraphNodeAPI"]
+            )
+            {
+                uniform token info:id = "ND_displacement_float"
+                token outputs:out
+                uniform float2 ui:nodegraph:node:pos = (-0.2883, -2.4334)
+            }
+
+            def Shader "mtlxstandard_preview" (
+                customData = {
+                    bool HoudiniIsAutoCreatedShader = 1
+                }
+            )
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                float inputs:clearcoatRoughness = 0.1
+                color3f inputs:diffuseColor = (1, 1, 1)
+                float inputs:metallic = 0.9
+                float inputs:roughness = 0.2
+                color3f inputs:specularColor = (1, 1, 1)
+                token outputs:surface
+            }
+        }
+    }
+
+    def Scope "PhysicsMaterials"
+    {
+        def Material "PLA" (
+            apiSchemas = ["PhysicsMaterialAPI"]
+        )
+        {
+            float physics:dynamicFriction = 0.3
+            float physics:restitution = 0.4
+            float physics:staticFriction = 0.35
+        }
+    }
+
+    class Xform "AL"
+    {
+        def Mesh "PLA" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            float3[] extent = [(-0.030008724, -0.030005248, 0), (0.030007074, 0.030014006, 0.39005014)]
+            rel material:binding = </maze/Looks/PLA>
+            uniform token orientation = "leftHanded"
+            uniform token subdivisionScheme = "none"
+        }
+
+        def Mesh "steel" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            float3[] extent = [(-0.026530644, -0.026568206, 0.0104188835), (0.026571343, 0.026590316, 0.3796592)]
+            rel material:binding = </maze/Looks/steel>
+            uniform token orientation = "leftHanded"
+            uniform token subdivisionScheme = "none"
+        }
+
+        def Mesh "profile" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            float3[] extent = [(-0.015004804, -0.014999421, 0.0050197463), (0.014995167, 0.0150007885, 0.38501975)]
+            rel material:binding = </maze/Looks/profile>
+            uniform token orientation = "leftHanded"
+            uniform token subdivisionScheme = "none"
+        }
+
+        def Cylinder "collision" (
+            prepend apiSchemas = ["PhysicsCollisionAPI", "MaterialBindingAPI"]
+        )
+        {
+            float3[] extent = [(-0.0303, -0.0303, -0.195), (0.0303, 0.0303, 0.195)]
+            double height = 0.39
+            rel material:binding:physics = </maze/PhysicsMaterials/PLA> (
+                bindMaterialAs = "weakerThanDescendants"
+            )
+            uniform token purpose = "guide"
+            double radius = 0.0303
+            double3 xformOp:translate = (0, 0, 0.195)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+    }
+
+    class Xform "R3"
+    {
+        def Mesh "PLA" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            float3[] extent = [(-0.030034402, -0.03018077, 0), (0.030043265, 0.030174974, 0.3900027)]
+            rel material:binding = </maze/Looks/PLA>
+            uniform token orientation = "leftHanded"
+            uniform token subdivisionScheme = "none"
+        }
+
+        def Mesh "steel" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            float3[] extent = [(-0.026612142, -0.026609343, 0.010475128), (0.026618382, 0.02664086, 0.37952968)]
+            rel material:binding = </maze/Looks/steel>
+            uniform token orientation = "leftHanded"
+            uniform token subdivisionScheme = "none"
+        }
+
+        def Cylinder "collision" (
+            prepend apiSchemas = ["PhysicsCollisionAPI", "MaterialBindingAPI"]
+        )
+        {
+            float3[] extent = [(-0.0303, -0.0303, -0.195), (0.0303, 0.0303, 0.195)]
+            double height = 0.39
+            rel material:binding:physics = </maze/PhysicsMaterials/PLA> (
+                bindMaterialAs = "weakerThanDescendants"
+            )
+            uniform token purpose = "guide"
+            double radius = 0.0303
+            double3 xformOp:translate = (0, 0, 0.195)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+    }
+
+    def Xform "posts"
+    {
+        def Xform "S0" (
+            prepend inherits = </maze/AL>
+            instanceable = true
+        )
+        {
+            float xformOp:rotateZ = 90
+            double3 xformOp:translate = (0, 0, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ"]
+        }
+
+        def Xform "S1" (
+            prepend inherits = </maze/R3>
+            instanceable = true
+        )
+        {
+            float xformOp:rotateZ = 90
+            double3 xformOp:translate = (0.746, 0, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ"]
+        }
+
+        def Xform "S2" (
+            prepend inherits = </maze/R3>
+            instanceable = true
+        )
+        {
+            float xformOp:rotateZ = 90
+            double3 xformOp:translate = (1.145, 0, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ"]
+        }
+
+        def Xform "S3" (
+            prepend inherits = </maze/AL>
+            instanceable = true
+        )
+        {
+            float xformOp:rotateZ = 90
+            double3 xformOp:translate = (1.891, 0, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ"]
+        }
+
+        def Xform "S4" (
+            prepend inherits = </maze/R3>
+            instanceable = true
+        )
+        {
+            float xformOp:rotateZ = 90
+            double3 xformOp:translate = (2.637, 0, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ"]
+        }
+
+        def Xform "S5" (
+            prepend inherits = </maze/R3>
+            instanceable = true
+        )
+        {
+            float xformOp:rotateZ = 90
+            double3 xformOp:translate = (3.036, 0, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ"]
+        }
+
+        def Xform "S6" (
+            prepend inherits = </maze/AL>
+            instanceable = true
+        )
+        {
+            float xformOp:rotateZ = 90
+            double3 xformOp:translate = (3.782, 0, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ"]
+        }
+
+        def Xform "N0" (
+            prepend inherits = </maze/AL>
+            instanceable = true
+        )
+        {
+            float xformOp:rotateZ = 90
+            double3 xformOp:translate = (0, 4.476, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ"]
+        }
+
+        def Xform "N1" (
+            prepend inherits = </maze/R3>
+            instanceable = true
+        )
+        {
+            float xformOp:rotateZ = 90
+            double3 xformOp:translate = (0.746, 4.476, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ"]
+        }
+
+        def Xform "N2" (
+            prepend inherits = </maze/R3>
+            instanceable = true
+        )
+        {
+            float xformOp:rotateZ = 90
+            double3 xformOp:translate = (1.145, 4.476, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ"]
+        }
+
+        def Xform "N3" (
+            prepend inherits = </maze/AL>
+            instanceable = true
+        )
+        {
+            float xformOp:rotateZ = 90
+            double3 xformOp:translate = (1.891, 4.476, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ"]
+        }
+
+        def Xform "N4" (
+            prepend inherits = </maze/R3>
+            instanceable = true
+        )
+        {
+            float xformOp:rotateZ = 90
+            double3 xformOp:translate = (2.637, 4.476, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ"]
+        }
+
+        def Xform "N5" (
+            prepend inherits = </maze/R3>
+            instanceable = true
+        )
+        {
+            float xformOp:rotateZ = 90
+            double3 xformOp:translate = (3.036, 4.476, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ"]
+        }
+
+        def Xform "N6" (
+            prepend inherits = </maze/AL>
+            instanceable = true
+        )
+        {
+            float xformOp:rotateZ = 90
+            double3 xformOp:translate = (3.782, 4.476, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ"]
+        }
+
+        def Xform "W1" (
+            prepend inherits = </maze/R3>
+            instanceable = true
+        )
+        {
+            float xformOp:rotateZ = 0
+            double3 xformOp:translate = (0, 0.746, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ"]
+        }
+
+        def Xform "W2" (
+            prepend inherits = </maze/R3>
+            instanceable = true
+        )
+        {
+            float xformOp:rotateZ = 0
+            double3 xformOp:translate = (0, 1.492, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ"]
+        }
+
+        def Xform "W3" (
+            prepend inherits = </maze/AL>
+            instanceable = true
+        )
+        {
+            float xformOp:rotateZ = 0
+            double3 xformOp:translate = (0, 2.238, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ"]
+        }
+
+        def Xform "W4" (
+            prepend inherits = </maze/R3>
+            instanceable = true
+        )
+        {
+            float xformOp:rotateZ = 0
+            double3 xformOp:translate = (0, 2.984, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ"]
+        }
+
+        def Xform "W5" (
+            prepend inherits = </maze/R3>
+            instanceable = true
+        )
+        {
+            float xformOp:rotateZ = 0
+            double3 xformOp:translate = (0, 3.73, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ"]
+        }
+
+        def Xform "E1" (
+            prepend inherits = </maze/R3>
+            instanceable = true
+        )
+        {
+            float xformOp:rotateZ = 0
+            double3 xformOp:translate = (3.782, 0.746, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ"]
+        }
+
+        def Xform "E2" (
+            prepend inherits = </maze/R3>
+            instanceable = true
+        )
+        {
+            float xformOp:rotateZ = 0
+            double3 xformOp:translate = (3.782, 1.492, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ"]
+        }
+
+        def Xform "E3" (
+            prepend inherits = </maze/AL>
+            instanceable = true
+        )
+        {
+            float xformOp:rotateZ = 0
+            double3 xformOp:translate = (3.782, 2.238, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ"]
+        }
+
+        def Xform "E4" (
+            prepend inherits = </maze/R3>
+            instanceable = true
+        )
+        {
+            float xformOp:rotateZ = 0
+            double3 xformOp:translate = (3.782, 2.984, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ"]
+        }
+
+        def Xform "E5" (
+            prepend inherits = </maze/R3>
+            instanceable = true
+        )
+        {
+            float xformOp:rotateZ = 0
+            double3 xformOp:translate = (3.782, 3.73, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ"]
+        }
+
+        def Xform "W1s" (
+            prepend inherits = </maze/AL>
+            instanceable = true
+        )
+        {
+            float xformOp:rotateZ = 90
+            double3 xformOp:translate = (0.399, 0.746, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ"]
+        }
+
+        def Xform "W4s" (
+            prepend inherits = </maze/AL>
+            instanceable = true
+        )
+        {
+            float xformOp:rotateZ = 90
+            double3 xformOp:translate = (0.399, 2.984, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ"]
+        }
+
+        def Xform "E2s" (
+            prepend inherits = </maze/AL>
+            instanceable = true
+        )
+        {
+            float xformOp:rotateZ = 90
+            double3 xformOp:translate = (3.383, 1.492, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ"]
+        }
+
+        def Xform "E5s" (
+            prepend inherits = </maze/AL>
+            instanceable = true
+        )
+        {
+            float xformOp:rotateZ = 90
+            double3 xformOp:translate = (3.383, 3.73, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ"]
+        }
+
+        def Xform "SA" (
+            prepend inherits = </maze/R3>
+            instanceable = true
+        )
+        {
+            float xformOp:rotateZ = 0
+            double3 xformOp:translate = (1.891, 0.746, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ"]
+        }
+
+        def Xform "SAs" (
+            prepend inherits = </maze/AL>
+            instanceable = true
+        )
+        {
+            float xformOp:rotateZ = 90
+            double3 xformOp:translate = (2.29, 0.746, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ"]
+        }
+
+        def Xform "NA" (
+            prepend inherits = </maze/R3>
+            instanceable = true
+        )
+        {
+            float xformOp:rotateZ = 0
+            double3 xformOp:translate = (1.891, 3.73, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ"]
+        }
+
+        def Xform "NAs" (
+            prepend inherits = </maze/AL>
+            instanceable = true
+        )
+        {
+            float xformOp:rotateZ = 90
+            double3 xformOp:translate = (1.492, 3.73, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ"]
+        }
+
+        def Xform "C" (
+            prepend inherits = </maze/AL>
+            instanceable = true
+        )
+        {
+            float xformOp:rotateZ = 90
+            double3 xformOp:translate = (1.891, 2.238, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ"]
+        }
+
+        def Xform "CS" (
+            prepend inherits = </maze/R3>
+            instanceable = true
+        )
+        {
+            float xformOp:rotateZ = 0
+            double3 xformOp:translate = (1.891, 1.492, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ"]
+        }
+
+        def Xform "CSs" (
+            prepend inherits = </maze/AL>
+            instanceable = true
+        )
+        {
+            float xformOp:rotateZ = 90
+            double3 xformOp:translate = (1.492, 1.492, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ"]
+        }
+
+        def Xform "CN" (
+            prepend inherits = </maze/R3>
+            instanceable = true
+        )
+        {
+            float xformOp:rotateZ = 0
+            double3 xformOp:translate = (1.891, 2.984, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ"]
+        }
+
+        def Xform "CNs" (
+            prepend inherits = </maze/AL>
+            instanceable = true
+        )
+        {
+            float xformOp:rotateZ = 90
+            double3 xformOp:translate = (2.29, 2.984, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ"]
+        }
+
+        def Xform "CE1" (
+            prepend inherits = </maze/AL>
+            instanceable = true
+        )
+        {
+            float xformOp:rotateZ = 90
+            double3 xformOp:translate = (2.637, 2.238, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ"]
+        }
+
+        def Xform "CE2" (
+            prepend inherits = </maze/R3>
+            instanceable = true
+        )
+        {
+            float xformOp:rotateZ = 90
+            double3 xformOp:translate = (3.036, 2.238, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ"]
+        }
+
+        def Xform "CW1" (
+            prepend inherits = </maze/R3>
+            instanceable = true
+        )
+        {
+            float xformOp:rotateZ = 90
+            double3 xformOp:translate = (1.145, 2.238, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ"]
+        }
+
+        def Xform "CW2" (
+            prepend inherits = </maze/R3>
+            instanceable = true
+        )
+        {
+            float xformOp:rotateZ = 90
+            double3 xformOp:translate = (0.746, 2.238, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ"]
+        }
+    }
+
+    def Xform "panels"
+    {
+        def Cube "S0_S1" (
+            prepend apiSchemas = ["PhysicsCollisionAPI", "MaterialBindingAPI"]
+        )
+        {
+            float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+            rel material:binding = </maze/Looks/wall>
+            rel material:binding:physics = </maze/PhysicsMaterials/PLA> (
+                bindMaterialAs = "weakerThanDescendants"
+            )
+            double size = 1
+            float3 xformOp:scale = (0.727, 0.003, 0.38)
+            double3 xformOp:translate = (0.373, 0, 0.195)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "S1_S2" (
+            prepend apiSchemas = ["PhysicsCollisionAPI", "MaterialBindingAPI"]
+        )
+        {
+            float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+            rel material:binding = </maze/Looks/wall>
+            rel material:binding:physics = </maze/PhysicsMaterials/PLA> (
+                bindMaterialAs = "weakerThanDescendants"
+            )
+            double size = 1
+            float3 xformOp:scale = (0.38, 0.003, 0.38)
+            double3 xformOp:translate = (0.9455, 0, 0.195)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "S2_S3" (
+            prepend apiSchemas = ["PhysicsCollisionAPI", "MaterialBindingAPI"]
+        )
+        {
+            float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+            rel material:binding = </maze/Looks/wall>
+            rel material:binding:physics = </maze/PhysicsMaterials/PLA> (
+                bindMaterialAs = "weakerThanDescendants"
+            )
+            double size = 1
+            float3 xformOp:scale = (0.727, 0.003, 0.38)
+            double3 xformOp:translate = (1.518, 0, 0.195)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "S3_S4" (
+            prepend apiSchemas = ["PhysicsCollisionAPI", "MaterialBindingAPI"]
+        )
+        {
+            float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+            rel material:binding = </maze/Looks/wall>
+            rel material:binding:physics = </maze/PhysicsMaterials/PLA> (
+                bindMaterialAs = "weakerThanDescendants"
+            )
+            double size = 1
+            float3 xformOp:scale = (0.727, 0.003, 0.38)
+            double3 xformOp:translate = (2.2640000000000002, 0, 0.195)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "S4_S5" (
+            prepend apiSchemas = ["PhysicsCollisionAPI", "MaterialBindingAPI"]
+        )
+        {
+            float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+            rel material:binding = </maze/Looks/wall>
+            rel material:binding:physics = </maze/PhysicsMaterials/PLA> (
+                bindMaterialAs = "weakerThanDescendants"
+            )
+            double size = 1
+            float3 xformOp:scale = (0.38, 0.003, 0.38)
+            double3 xformOp:translate = (2.8365, 0, 0.195)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "S5_S6" (
+            prepend apiSchemas = ["PhysicsCollisionAPI", "MaterialBindingAPI"]
+        )
+        {
+            float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+            rel material:binding = </maze/Looks/wall>
+            rel material:binding:physics = </maze/PhysicsMaterials/PLA> (
+                bindMaterialAs = "weakerThanDescendants"
+            )
+            double size = 1
+            float3 xformOp:scale = (0.727, 0.003, 0.38)
+            double3 xformOp:translate = (3.409, 0, 0.195)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "N0_N1" (
+            prepend apiSchemas = ["PhysicsCollisionAPI", "MaterialBindingAPI"]
+        )
+        {
+            float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+            rel material:binding = </maze/Looks/wall>
+            rel material:binding:physics = </maze/PhysicsMaterials/PLA> (
+                bindMaterialAs = "weakerThanDescendants"
+            )
+            double size = 1
+            float3 xformOp:scale = (0.727, 0.003, 0.38)
+            double3 xformOp:translate = (0.373, 4.476, 0.195)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "N1_N2" (
+            prepend apiSchemas = ["PhysicsCollisionAPI", "MaterialBindingAPI"]
+        )
+        {
+            float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+            rel material:binding = </maze/Looks/wall>
+            rel material:binding:physics = </maze/PhysicsMaterials/PLA> (
+                bindMaterialAs = "weakerThanDescendants"
+            )
+            double size = 1
+            float3 xformOp:scale = (0.38, 0.003, 0.38)
+            double3 xformOp:translate = (0.9455, 4.476, 0.195)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "N2_N3" (
+            prepend apiSchemas = ["PhysicsCollisionAPI", "MaterialBindingAPI"]
+        )
+        {
+            float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+            rel material:binding = </maze/Looks/wall>
+            rel material:binding:physics = </maze/PhysicsMaterials/PLA> (
+                bindMaterialAs = "weakerThanDescendants"
+            )
+            double size = 1
+            float3 xformOp:scale = (0.727, 0.003, 0.38)
+            double3 xformOp:translate = (1.518, 4.476, 0.195)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "N3_N4" (
+            prepend apiSchemas = ["PhysicsCollisionAPI", "MaterialBindingAPI"]
+        )
+        {
+            float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+            rel material:binding = </maze/Looks/wall>
+            rel material:binding:physics = </maze/PhysicsMaterials/PLA> (
+                bindMaterialAs = "weakerThanDescendants"
+            )
+            double size = 1
+            float3 xformOp:scale = (0.727, 0.003, 0.38)
+            double3 xformOp:translate = (2.2640000000000002, 4.476, 0.195)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "N4_N5" (
+            prepend apiSchemas = ["PhysicsCollisionAPI", "MaterialBindingAPI"]
+        )
+        {
+            float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+            rel material:binding = </maze/Looks/wall>
+            rel material:binding:physics = </maze/PhysicsMaterials/PLA> (
+                bindMaterialAs = "weakerThanDescendants"
+            )
+            double size = 1
+            float3 xformOp:scale = (0.38, 0.003, 0.38)
+            double3 xformOp:translate = (2.8365, 4.476, 0.195)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "N5_N6" (
+            prepend apiSchemas = ["PhysicsCollisionAPI", "MaterialBindingAPI"]
+        )
+        {
+            float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+            rel material:binding = </maze/Looks/wall>
+            rel material:binding:physics = </maze/PhysicsMaterials/PLA> (
+                bindMaterialAs = "weakerThanDescendants"
+            )
+            double size = 1
+            float3 xformOp:scale = (0.727, 0.003, 0.38)
+            double3 xformOp:translate = (3.409, 4.476, 0.195)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "S0_W1" (
+            prepend apiSchemas = ["PhysicsCollisionAPI", "MaterialBindingAPI"]
+        )
+        {
+            float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+            rel material:binding = </maze/Looks/wall>
+            rel material:binding:physics = </maze/PhysicsMaterials/PLA> (
+                bindMaterialAs = "weakerThanDescendants"
+            )
+            double size = 1
+            float3 xformOp:scale = (0.003, 0.727, 0.38)
+            double3 xformOp:translate = (0, 0.373, 0.195)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "W1_W2" (
+            prepend apiSchemas = ["PhysicsCollisionAPI", "MaterialBindingAPI"]
+        )
+        {
+            float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+            rel material:binding = </maze/Looks/wall>
+            rel material:binding:physics = </maze/PhysicsMaterials/PLA> (
+                bindMaterialAs = "weakerThanDescendants"
+            )
+            double size = 1
+            float3 xformOp:scale = (0.003, 0.727, 0.38)
+            double3 xformOp:translate = (0, 1.119, 0.195)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "W2_W3" (
+            prepend apiSchemas = ["PhysicsCollisionAPI", "MaterialBindingAPI"]
+        )
+        {
+            float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+            rel material:binding = </maze/Looks/wall>
+            rel material:binding:physics = </maze/PhysicsMaterials/PLA> (
+                bindMaterialAs = "weakerThanDescendants"
+            )
+            double size = 1
+            float3 xformOp:scale = (0.003, 0.727, 0.38)
+            double3 xformOp:translate = (0, 1.865, 0.195)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "W3_W4" (
+            prepend apiSchemas = ["PhysicsCollisionAPI", "MaterialBindingAPI"]
+        )
+        {
+            float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+            rel material:binding = </maze/Looks/wall>
+            rel material:binding:physics = </maze/PhysicsMaterials/PLA> (
+                bindMaterialAs = "weakerThanDescendants"
+            )
+            double size = 1
+            float3 xformOp:scale = (0.003, 0.727, 0.38)
+            double3 xformOp:translate = (0, 2.6109999999999998, 0.195)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "W4_W5" (
+            prepend apiSchemas = ["PhysicsCollisionAPI", "MaterialBindingAPI"]
+        )
+        {
+            float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+            rel material:binding = </maze/Looks/wall>
+            rel material:binding:physics = </maze/PhysicsMaterials/PLA> (
+                bindMaterialAs = "weakerThanDescendants"
+            )
+            double size = 1
+            float3 xformOp:scale = (0.003, 0.727, 0.38)
+            double3 xformOp:translate = (0, 3.357, 0.195)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "W5_N0" (
+            prepend apiSchemas = ["PhysicsCollisionAPI", "MaterialBindingAPI"]
+        )
+        {
+            float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+            rel material:binding = </maze/Looks/wall>
+            rel material:binding:physics = </maze/PhysicsMaterials/PLA> (
+                bindMaterialAs = "weakerThanDescendants"
+            )
+            double size = 1
+            float3 xformOp:scale = (0.003, 0.727, 0.38)
+            double3 xformOp:translate = (0, 4.103, 0.195)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "S6_E1" (
+            prepend apiSchemas = ["PhysicsCollisionAPI", "MaterialBindingAPI"]
+        )
+        {
+            float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+            rel material:binding = </maze/Looks/wall>
+            rel material:binding:physics = </maze/PhysicsMaterials/PLA> (
+                bindMaterialAs = "weakerThanDescendants"
+            )
+            double size = 1
+            float3 xformOp:scale = (0.003, 0.727, 0.38)
+            double3 xformOp:translate = (3.782, 0.373, 0.195)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "E1_E2" (
+            prepend apiSchemas = ["PhysicsCollisionAPI", "MaterialBindingAPI"]
+        )
+        {
+            float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+            rel material:binding = </maze/Looks/wall>
+            rel material:binding:physics = </maze/PhysicsMaterials/PLA> (
+                bindMaterialAs = "weakerThanDescendants"
+            )
+            double size = 1
+            float3 xformOp:scale = (0.003, 0.727, 0.38)
+            double3 xformOp:translate = (3.782, 1.119, 0.195)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "E2_E3" (
+            prepend apiSchemas = ["PhysicsCollisionAPI", "MaterialBindingAPI"]
+        )
+        {
+            float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+            rel material:binding = </maze/Looks/wall>
+            rel material:binding:physics = </maze/PhysicsMaterials/PLA> (
+                bindMaterialAs = "weakerThanDescendants"
+            )
+            double size = 1
+            float3 xformOp:scale = (0.003, 0.727, 0.38)
+            double3 xformOp:translate = (3.782, 1.865, 0.195)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "E3_E4" (
+            prepend apiSchemas = ["PhysicsCollisionAPI", "MaterialBindingAPI"]
+        )
+        {
+            float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+            rel material:binding = </maze/Looks/wall>
+            rel material:binding:physics = </maze/PhysicsMaterials/PLA> (
+                bindMaterialAs = "weakerThanDescendants"
+            )
+            double size = 1
+            float3 xformOp:scale = (0.003, 0.727, 0.38)
+            double3 xformOp:translate = (3.782, 2.6109999999999998, 0.195)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "E4_E5" (
+            prepend apiSchemas = ["PhysicsCollisionAPI", "MaterialBindingAPI"]
+        )
+        {
+            float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+            rel material:binding = </maze/Looks/wall>
+            rel material:binding:physics = </maze/PhysicsMaterials/PLA> (
+                bindMaterialAs = "weakerThanDescendants"
+            )
+            double size = 1
+            float3 xformOp:scale = (0.003, 0.727, 0.38)
+            double3 xformOp:translate = (3.782, 3.357, 0.195)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "E5_N6" (
+            prepend apiSchemas = ["PhysicsCollisionAPI", "MaterialBindingAPI"]
+        )
+        {
+            float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+            rel material:binding = </maze/Looks/wall>
+            rel material:binding:physics = </maze/PhysicsMaterials/PLA> (
+                bindMaterialAs = "weakerThanDescendants"
+            )
+            double size = 1
+            float3 xformOp:scale = (0.003, 0.727, 0.38)
+            double3 xformOp:translate = (3.782, 4.103, 0.195)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "W1_W1s" (
+            prepend apiSchemas = ["PhysicsCollisionAPI", "MaterialBindingAPI"]
+        )
+        {
+            float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+            rel material:binding = </maze/Looks/wall>
+            rel material:binding:physics = </maze/PhysicsMaterials/PLA> (
+                bindMaterialAs = "weakerThanDescendants"
+            )
+            double size = 1
+            float3 xformOp:scale = (0.38, 0.003, 0.38)
+            double3 xformOp:translate = (0.1995, 0.746, 0.195)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "W4_W4s" (
+            prepend apiSchemas = ["PhysicsCollisionAPI", "MaterialBindingAPI"]
+        )
+        {
+            float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+            rel material:binding = </maze/Looks/wall>
+            rel material:binding:physics = </maze/PhysicsMaterials/PLA> (
+                bindMaterialAs = "weakerThanDescendants"
+            )
+            double size = 1
+            float3 xformOp:scale = (0.38, 0.003, 0.38)
+            double3 xformOp:translate = (0.1995, 2.984, 0.195)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "E2_E2s" (
+            prepend apiSchemas = ["PhysicsCollisionAPI", "MaterialBindingAPI"]
+        )
+        {
+            float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+            rel material:binding = </maze/Looks/wall>
+            rel material:binding:physics = </maze/PhysicsMaterials/PLA> (
+                bindMaterialAs = "weakerThanDescendants"
+            )
+            double size = 1
+            float3 xformOp:scale = (0.38, 0.003, 0.38)
+            double3 xformOp:translate = (3.5825, 1.492, 0.195)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "E5_E5s" (
+            prepend apiSchemas = ["PhysicsCollisionAPI", "MaterialBindingAPI"]
+        )
+        {
+            float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+            rel material:binding = </maze/Looks/wall>
+            rel material:binding:physics = </maze/PhysicsMaterials/PLA> (
+                bindMaterialAs = "weakerThanDescendants"
+            )
+            double size = 1
+            float3 xformOp:scale = (0.38, 0.003, 0.38)
+            double3 xformOp:translate = (3.5825, 3.73, 0.195)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "S3_SA" (
+            prepend apiSchemas = ["PhysicsCollisionAPI", "MaterialBindingAPI"]
+        )
+        {
+            float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+            rel material:binding = </maze/Looks/wall>
+            rel material:binding:physics = </maze/PhysicsMaterials/PLA> (
+                bindMaterialAs = "weakerThanDescendants"
+            )
+            double size = 1
+            float3 xformOp:scale = (0.003, 0.727, 0.38)
+            double3 xformOp:translate = (1.891, 0.373, 0.195)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "SA_SAs" (
+            prepend apiSchemas = ["PhysicsCollisionAPI", "MaterialBindingAPI"]
+        )
+        {
+            float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+            rel material:binding = </maze/Looks/wall>
+            rel material:binding:physics = </maze/PhysicsMaterials/PLA> (
+                bindMaterialAs = "weakerThanDescendants"
+            )
+            double size = 1
+            float3 xformOp:scale = (0.38, 0.003, 0.38)
+            double3 xformOp:translate = (2.0905, 0.746, 0.195)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "N3_NA" (
+            prepend apiSchemas = ["PhysicsCollisionAPI", "MaterialBindingAPI"]
+        )
+        {
+            float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+            rel material:binding = </maze/Looks/wall>
+            rel material:binding:physics = </maze/PhysicsMaterials/PLA> (
+                bindMaterialAs = "weakerThanDescendants"
+            )
+            double size = 1
+            float3 xformOp:scale = (0.003, 0.727, 0.38)
+            double3 xformOp:translate = (1.891, 4.103, 0.195)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "NA_NAs" (
+            prepend apiSchemas = ["PhysicsCollisionAPI", "MaterialBindingAPI"]
+        )
+        {
+            float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+            rel material:binding = </maze/Looks/wall>
+            rel material:binding:physics = </maze/PhysicsMaterials/PLA> (
+                bindMaterialAs = "weakerThanDescendants"
+            )
+            double size = 1
+            float3 xformOp:scale = (0.38, 0.003, 0.38)
+            double3 xformOp:translate = (1.6915, 3.73, 0.195)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "CSs_CS" (
+            prepend apiSchemas = ["PhysicsCollisionAPI", "MaterialBindingAPI"]
+        )
+        {
+            float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+            rel material:binding = </maze/Looks/wall>
+            rel material:binding:physics = </maze/PhysicsMaterials/PLA> (
+                bindMaterialAs = "weakerThanDescendants"
+            )
+            double size = 1
+            float3 xformOp:scale = (0.38, 0.003, 0.38)
+            double3 xformOp:translate = (1.6915, 1.492, 0.195)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "CS_C" (
+            prepend apiSchemas = ["PhysicsCollisionAPI", "MaterialBindingAPI"]
+        )
+        {
+            float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+            rel material:binding = </maze/Looks/wall>
+            rel material:binding:physics = </maze/PhysicsMaterials/PLA> (
+                bindMaterialAs = "weakerThanDescendants"
+            )
+            double size = 1
+            float3 xformOp:scale = (0.003, 0.727, 0.38)
+            double3 xformOp:translate = (1.891, 1.865, 0.195)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "C_CN" (
+            prepend apiSchemas = ["PhysicsCollisionAPI", "MaterialBindingAPI"]
+        )
+        {
+            float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+            rel material:binding = </maze/Looks/wall>
+            rel material:binding:physics = </maze/PhysicsMaterials/PLA> (
+                bindMaterialAs = "weakerThanDescendants"
+            )
+            double size = 1
+            float3 xformOp:scale = (0.003, 0.727, 0.38)
+            double3 xformOp:translate = (1.891, 2.6109999999999998, 0.195)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "CN_CNs" (
+            prepend apiSchemas = ["PhysicsCollisionAPI", "MaterialBindingAPI"]
+        )
+        {
+            float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+            rel material:binding = </maze/Looks/wall>
+            rel material:binding:physics = </maze/PhysicsMaterials/PLA> (
+                bindMaterialAs = "weakerThanDescendants"
+            )
+            double size = 1
+            float3 xformOp:scale = (0.38, 0.003, 0.38)
+            double3 xformOp:translate = (2.0905, 2.984, 0.195)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "CW2_CW1" (
+            prepend apiSchemas = ["PhysicsCollisionAPI", "MaterialBindingAPI"]
+        )
+        {
+            float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+            rel material:binding = </maze/Looks/wall>
+            rel material:binding:physics = </maze/PhysicsMaterials/PLA> (
+                bindMaterialAs = "weakerThanDescendants"
+            )
+            double size = 1
+            float3 xformOp:scale = (0.38, 0.003, 0.38)
+            double3 xformOp:translate = (0.9455, 2.238, 0.195)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "CW1_C" (
+            prepend apiSchemas = ["PhysicsCollisionAPI", "MaterialBindingAPI"]
+        )
+        {
+            float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+            rel material:binding = </maze/Looks/wall>
+            rel material:binding:physics = </maze/PhysicsMaterials/PLA> (
+                bindMaterialAs = "weakerThanDescendants"
+            )
+            double size = 1
+            float3 xformOp:scale = (0.727, 0.003, 0.38)
+            double3 xformOp:translate = (1.518, 2.238, 0.195)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "C_CE1" (
+            prepend apiSchemas = ["PhysicsCollisionAPI", "MaterialBindingAPI"]
+        )
+        {
+            float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+            rel material:binding = </maze/Looks/wall>
+            rel material:binding:physics = </maze/PhysicsMaterials/PLA> (
+                bindMaterialAs = "weakerThanDescendants"
+            )
+            double size = 1
+            float3 xformOp:scale = (0.727, 0.003, 0.38)
+            double3 xformOp:translate = (2.2640000000000002, 2.238, 0.195)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "CE1_CE2" (
+            prepend apiSchemas = ["PhysicsCollisionAPI", "MaterialBindingAPI"]
+        )
+        {
+            float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+            rel material:binding = </maze/Looks/wall>
+            rel material:binding:physics = </maze/PhysicsMaterials/PLA> (
+                bindMaterialAs = "weakerThanDescendants"
+            )
+            double size = 1
+            float3 xformOp:scale = (0.38, 0.003, 0.38)
+            double3 xformOp:translate = (2.8365, 2.238, 0.195)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+    }
+}
+

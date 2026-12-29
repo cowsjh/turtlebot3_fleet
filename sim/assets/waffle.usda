@@ -1,0 +1,506 @@
+#usda 1.0
+(
+    customLayerData = {
+        string creator = "URDF USD Converter v0.3.2"
+    }
+    defaultPrim = "waffle"
+    doc = "TurtleBot3 Waffle Pi without arm and cameras. Made from the waffle-rmx52 asset: arm link1 taken off the base mass; wheels, wheel radius and base_scan as in turtlebot3_waffle_pi.urdf.xacro."
+    endTimeCode = 1000000
+    kilogramsPerUnit = 1
+    metersPerUnit = 1
+    startTimeCode = 0
+    upAxis = "Z"
+)
+
+def Xform "waffle" (
+    apiSchemas = ["GeomModelAPI", "IsaacRobotAPI"]
+    assetInfo = {
+        string name = "waffle"
+    }
+    kind = "component"
+    prepend references = @./geo/waffle_geo.usd@
+)
+{
+    float3[] extentsHint = [(-0.1967735, -0.1531, -0.0004999825), (0.21460001, 0.1531, 0.3924593), (3.4028235e38, 3.4028235e38, 3.4028235e38), (-3.4028235e38, -3.4028235e38, -3.4028235e38), (3.4028235e38, 3.4028235e38, 3.4028235e38), (-3.4028235e38, -3.4028235e38, -3.4028235e38), (-0.197, -0.14502588, -7.848648e-7), (0.2146, 0.14502588, 0.3924593)]
+    rel isaac:physics:robotJoints = [
+        </waffle/Physics/wheel_left_joint>,
+        </waffle/Physics/wheel_right_joint>,
+    ]
+    rel isaac:physics:robotLinks = [
+        </waffle/Geometry/base_footprint>,
+        </waffle/Geometry/base_footprint/wheel_left_link>,
+        </waffle/Geometry/base_footprint/wheel_right_link>,
+    ]
+    token isaac:robotType = "Default"
+
+    def Scope "Geometry"
+    {
+        def Xform "base_footprint" (
+            apiSchemas = ["PhysxArticulationAPI", "PhysicsRigidBodyAPI", "PhysicsArticulationRootAPI", "NewtonArticulationRootAPI", "PhysicsMassAPI", "NewtonMassAPI", "IsaacLinkAPI"]
+        )
+        {
+            bool newton:selfCollisionEnabled = 0
+            point3f physics:centerOfMass = (-0.0636, 0, 0.059)
+            float3 physics:diagonalInertia = (0.01104, 0.01116, 0.0169)
+            float physics:mass = 1.4278
+            quatf physics:principalAxes = (0.99001473, 0.00084025145, 0.0033885352, 0.1409205)
+            bool physxArticulation:enabledSelfCollisions = 1
+            int physxArticulation:solverPositionIterationCount = 8
+
+            def Xform "base_scan"
+            {
+                matrix4d xformOp:transform = ( (1, 0, 0, 0), (0, 1, 0, 0), (0, 0, 1, 0), (-0.024, 0, 0.132, 1) )
+                uniform token[] xformOpOrder = ["xformOp:transform"]
+
+                def OmniLidar "lidar" (
+                    apiSchemas = ["OmniSensorGenericLidarCoreAPI", "OmniSensorGenericLidarCoreEmitterStateAPI:s001"]
+                )
+                {
+                    bool omni:sensor:Core:accumulateOutputs = 1
+                    float omni:sensor:Core:azimuthErrorStd = 0
+                    float[] omni:sensor:Core:emitterState:s001:azimuthDeg = [0]
+                    uint[] omni:sensor:Core:emitterState:s001:channelId = [1]
+                    float[] omni:sensor:Core:emitterState:s001:elevationDeg = [0]
+                    uint[] omni:sensor:Core:emitterState:s001:fireTimeNs = [0]
+                    float omni:sensor:Core:farRangeM = 12
+                    uint omni:sensor:Core:maxReturns = 1
+                    float omni:sensor:Core:minDistBetweenEchosM = 0.1
+                    float omni:sensor:Core:nearRangeM = 0.1
+                    uint omni:sensor:Core:numberOfChannels = 1
+                    uint omni:sensor:Core:numberOfEmitters = 1
+                    uint omni:sensor:Core:patternFiringRateHz = 4000
+                    float omni:sensor:Core:rangeAccuracyM = 0.003
+                    uint omni:sensor:Core:rangeCount = 1
+                    float[] omni:sensor:Core:rangesMaxM = [12]
+                    float[] omni:sensor:Core:rangesMinM = [0.1]
+                    uint omni:sensor:Core:scanRateBaseHz = 10
+                    token omni:sensor:Core:scanType = "ROTARY"
+                    float omni:sensor:tickRate = 10
+                }
+            }
+
+            def Xform "wheel_left_link" (
+                apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI", "NewtonMassAPI", "IsaacLinkAPI"]
+            )
+            {
+                double[] newton:inertia = [0.00001117558, 0.000011192413, 0.000020712558, -4.2369783e-11, -5.9381719e-9, -1.4400107e-11]
+                point3f physics:centerOfMass = (0, 0, 0)
+                float3 physics:diagonalInertia = (0.000011175576, 0.000011192413, 0.000020712561)
+                float physics:mass = 0.02849894
+                quatf physics:principalAxes = (0.99999917, 3.6310576e-7, -0.00031132408, 0.0012585121)
+                quatf xformOp:orient = (0.7073883, -0.7068252, 0, 0)
+                float3 xformOp:scale = (1, 1, 1)
+                double3 xformOp:translate = (0, 0.144, 0.033)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+                def Xform "wheel_left_visual" (
+                    instanceable = false
+                )
+                {
+                    quatd xformOp:orient = (0.7073882818, 0.7068251967, 0, 0)
+                    double3 xformOp:scale = (0.001000000047, 0.001000000047, 0.001000000047)
+                    double3 xformOp:translate = (0, 0, 0)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+                    def Mesh "wheel_left_visual" (
+                        apiSchemas = ["MaterialBindingAPI"]
+                    )
+                    {
+                        float3[] extent = [(-32.99998, -9.1, -32.99998), (32.99998, 9.1, 32.99998)]
+                        custom rel material:binding = </waffle/Geometry/base_footprint/wheel_left_link/wheel_left_visual/VisualMaterials/rubber_black>
+                        uniform token orientation = "rightHanded"
+                        uniform token subdivisionScheme = "none"
+                        custom string urdf:name = "wheel_left_visual"
+                    }
+
+                    def Scope "VisualMaterials"
+                    {
+                        def Material "rubber_black" (
+                            instanceable = false
+                        )
+                        {
+                            color3f inputs:diffuseColor = (0.027, 0.027, 0.027)
+                            float inputs:metallic = 0
+                            float inputs:opacity = 1
+                            float inputs:roughness = 0.9
+                            token inputs:wrapMode = "repeat"
+                            token outputs:displacement (
+                                displayGroup = "Outputs"
+                            )
+                            token outputs:surface (
+                                displayGroup = "Outputs"
+                            )
+                            token outputs:surface.connect = </waffle/Geometry/base_footprint/wheel_left_link/wheel_left_visual/VisualMaterials/rubber_black/PreviewSurface.outputs:surface>
+                            token outputs:volume (
+                                displayGroup = "Outputs"
+                            )
+
+                            def Shader "PreviewSurface" (
+                                apiSchemas = ["NodeDefAPI"]
+                            )
+                            {
+                                uniform token info:id = "UsdPreviewSurface"
+                                color3f inputs:diffuseColor.connect = </waffle/Geometry/base_footprint/wheel_left_link/wheel_left_visual/VisualMaterials/rubber_black.inputs:diffuseColor>
+                                float inputs:metallic.connect = </waffle/Geometry/base_footprint/wheel_left_link/wheel_left_visual/VisualMaterials/rubber_black.inputs:metallic>
+                                float inputs:opacity.connect = </waffle/Geometry/base_footprint/wheel_left_link/wheel_left_visual/VisualMaterials/rubber_black.inputs:opacity>
+                                float inputs:roughness.connect = </waffle/Geometry/base_footprint/wheel_left_link/wheel_left_visual/VisualMaterials/rubber_black.inputs:roughness>
+                                token outputs:surface
+                            }
+                        }
+                    }
+                }
+
+                def Cylinder "wheel_left_collision" (
+                    apiSchemas = ["NewtonCollisionAPI", "MaterialBindingAPI", "PhysicsCollisionAPI"]
+                )
+                {
+                    uniform token axis = "Z"
+                    float3[] extent = [(-0.033, -0.033, -0.001), (0.033, 0.033, 0.001)]
+                    double height = 0.002
+                    rel material:binding:physics = </waffle/PhysicsMaterials/wheel_rubber> (
+                        bindMaterialAs = "strongerThanDescendants"
+                    )
+                    uniform token purpose = "guide"
+                    double radius = 0.033
+                    quatf xformOp:orient = (1, 0, 0, 0)
+                    float3 xformOp:scale = (1, 1, 1)
+                    double3 xformOp:translate = (0, 0, 0)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                }
+            }
+
+            def Xform "wheel_right_link" (
+                apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI", "NewtonMassAPI", "IsaacLinkAPI"]
+            )
+            {
+                double[] newton:inertia = [0.00001117558, 0.000011192413, 0.000020712558, -4.2369783e-11, -5.9381719e-9, -1.4400107e-11]
+                point3f physics:centerOfMass = (0, 0, 0)
+                float3 physics:diagonalInertia = (0.000011175576, 0.000011192413, 0.000020712561)
+                float physics:mass = 0.02849894
+                quatf physics:principalAxes = (0.99999917, 3.6310576e-7, -0.00031132408, 0.0012585121)
+                quatf xformOp:orient = (0.7073883, -0.7068252, 0, 0)
+                float3 xformOp:scale = (1, 1, 1)
+                double3 xformOp:translate = (0, -0.144, 0.033)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+                def Xform "wheel_right_visual" (
+                    instanceable = false
+                )
+                {
+                    quatd xformOp:orient = (0.7073882818, 0.7068251967, 0, 0)
+                    double3 xformOp:scale = (0.001000000047, 0.001000000047, 0.001000000047)
+                    double3 xformOp:translate = (0, 0, 0)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+                    def Mesh "wheel_right_visual" (
+                        apiSchemas = ["MaterialBindingAPI"]
+                    )
+                    {
+                        float3[] extent = [(-32.99998, -9.1, -32.99998), (32.99998, 9.1, 32.99998)]
+                        custom rel material:binding = </waffle/Geometry/base_footprint/wheel_right_link/wheel_right_visual/VisualMaterials/rubber_black>
+                        uniform token orientation = "rightHanded"
+                        uniform token subdivisionScheme = "none"
+                        custom string urdf:name = "wheel_right_visual"
+                    }
+
+                    def Scope "VisualMaterials"
+                    {
+                        def Material "rubber_black" (
+                            instanceable = false
+                        )
+                        {
+                            color3f inputs:diffuseColor = (0.027, 0.027, 0.027)
+                            float inputs:metallic = 0
+                            float inputs:opacity = 1
+                            float inputs:roughness = 0.9
+                            token inputs:wrapMode = "repeat"
+                            token outputs:displacement (
+                                displayGroup = "Outputs"
+                            )
+                            token outputs:surface (
+                                displayGroup = "Outputs"
+                            )
+                            token outputs:surface.connect = </waffle/Geometry/base_footprint/wheel_right_link/wheel_right_visual/VisualMaterials/rubber_black/PreviewSurface.outputs:surface>
+                            token outputs:volume (
+                                displayGroup = "Outputs"
+                            )
+
+                            def Shader "PreviewSurface" (
+                                apiSchemas = ["NodeDefAPI"]
+                            )
+                            {
+                                uniform token info:id = "UsdPreviewSurface"
+                                color3f inputs:diffuseColor.connect = </waffle/Geometry/base_footprint/wheel_right_link/wheel_right_visual/VisualMaterials/rubber_black.inputs:diffuseColor>
+                                float inputs:metallic.connect = </waffle/Geometry/base_footprint/wheel_right_link/wheel_right_visual/VisualMaterials/rubber_black.inputs:metallic>
+                                float inputs:opacity.connect = </waffle/Geometry/base_footprint/wheel_right_link/wheel_right_visual/VisualMaterials/rubber_black.inputs:opacity>
+                                float inputs:roughness.connect = </waffle/Geometry/base_footprint/wheel_right_link/wheel_right_visual/VisualMaterials/rubber_black.inputs:roughness>
+                                token outputs:surface
+                            }
+                        }
+                    }
+                }
+
+                def Cylinder "wheel_right_collision" (
+                    apiSchemas = ["NewtonCollisionAPI", "MaterialBindingAPI", "PhysicsCollisionAPI"]
+                )
+                {
+                    uniform token axis = "Z"
+                    float3[] extent = [(-0.033, -0.033, -0.001), (0.033, 0.033, 0.001)]
+                    double height = 0.002
+                    rel material:binding:physics = </waffle/PhysicsMaterials/wheel_rubber> (
+                        bindMaterialAs = "strongerThanDescendants"
+                    )
+                    uniform token purpose = "guide"
+                    double radius = 0.033
+                    quatf xformOp:orient = (1, 0, 0, 0)
+                    float3 xformOp:scale = (1, 1, 1)
+                    double3 xformOp:translate = (0, 0, 0)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                }
+            }
+
+            def Xform "chassis_visual" (
+                instanceable = false
+            )
+            {
+                quatd xformOp:orient = (1, 0, 0, 0)
+                double3 xformOp:scale = (0.001000000047, 0.001000000047, 0.001000000047)
+                double3 xformOp:translate = (-0.064, 0, 0.01)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+                def Mesh "chassis_visual" (
+                    apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    float3[] extent = [(-132.7735, -139.4, -10.1225), (138.8, 139.4, 101.5)]
+                    custom rel material:binding = </waffle/Geometry/base_footprint/chassis_visual/VisualMaterials/light_black>
+                    uniform token orientation = "rightHanded"
+                    uniform token subdivisionScheme = "none"
+                    custom string urdf:name = "chassis_visual"
+                }
+
+                def Scope "VisualMaterials"
+                {
+                    def Material "light_black" (
+                        instanceable = false
+                    )
+                    {
+                        color3f inputs:diffuseColor = (0.036, 0.036, 0.04)
+                        float inputs:metallic = 0
+                        float inputs:opacity = 1
+                        float inputs:roughness = 0.9
+                        token inputs:wrapMode = "repeat"
+                        token outputs:displacement (
+                            displayGroup = "Outputs"
+                        )
+                        token outputs:surface (
+                            displayGroup = "Outputs"
+                        )
+                        token outputs:surface.connect = </waffle/Geometry/base_footprint/chassis_visual/VisualMaterials/light_black/PreviewSurface.outputs:surface>
+                        token outputs:volume (
+                            displayGroup = "Outputs"
+                        )
+
+                        def Shader "PreviewSurface" (
+                            apiSchemas = ["NodeDefAPI"]
+                        )
+                        {
+                            uniform token info:id = "UsdPreviewSurface"
+                            color3f inputs:diffuseColor.connect = </waffle/Geometry/base_footprint/chassis_visual/VisualMaterials/light_black.inputs:diffuseColor>
+                            float inputs:metallic.connect = </waffle/Geometry/base_footprint/chassis_visual/VisualMaterials/light_black.inputs:metallic>
+                            float inputs:opacity.connect = </waffle/Geometry/base_footprint/chassis_visual/VisualMaterials/light_black.inputs:opacity>
+                            float inputs:roughness.connect = </waffle/Geometry/base_footprint/chassis_visual/VisualMaterials/light_black.inputs:roughness>
+                            token outputs:surface
+                        }
+                    }
+                }
+            }
+
+            def Xform "lidar_visual" (
+                instanceable = false
+            )
+            {
+                quatd xformOp:orient = (0.7193709612, 0, 0, -0.6946260929)
+                double3 xformOp:scale = (0.001000000047, 0.001000000047, 0.001000000047)
+                double3 xformOp:translate = (-0.0212, 0, 0.1115)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+                def Mesh "lidar_visual" (
+                    apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    float3[] extent = [(-25.6, -19.85, 0), (25.6, 25.9, 34)]
+                    custom rel material:binding = </waffle/Geometry/base_footprint/lidar_visual/VisualMaterials/rubber_black>
+                    uniform token orientation = "rightHanded"
+                    uniform token subdivisionScheme = "none"
+                    custom string urdf:name = "lidar_visual"
+                }
+
+                def Scope "VisualMaterials"
+                {
+                    def Material "rubber_black" (
+                        instanceable = false
+                    )
+                    {
+                        color3f inputs:diffuseColor = (0.027, 0.027, 0.027)
+                        float inputs:metallic = 0
+                        float inputs:opacity = 1
+                        float inputs:roughness = 0.9
+                        token inputs:wrapMode = "repeat"
+                        token outputs:displacement (
+                            displayGroup = "Outputs"
+                        )
+                        token outputs:surface (
+                            displayGroup = "Outputs"
+                        )
+                        token outputs:surface.connect = </waffle/Geometry/base_footprint/lidar_visual/VisualMaterials/rubber_black/PreviewSurface.outputs:surface>
+                        token outputs:volume (
+                            displayGroup = "Outputs"
+                        )
+
+                        def Shader "PreviewSurface" (
+                            apiSchemas = ["NodeDefAPI"]
+                        )
+                        {
+                            uniform token info:id = "UsdPreviewSurface"
+                            color3f inputs:diffuseColor.connect = </waffle/Geometry/base_footprint/lidar_visual/VisualMaterials/rubber_black.inputs:diffuseColor>
+                            float inputs:metallic.connect = </waffle/Geometry/base_footprint/lidar_visual/VisualMaterials/rubber_black.inputs:metallic>
+                            float inputs:opacity.connect = </waffle/Geometry/base_footprint/lidar_visual/VisualMaterials/rubber_black.inputs:opacity>
+                            float inputs:roughness.connect = </waffle/Geometry/base_footprint/lidar_visual/VisualMaterials/rubber_black.inputs:roughness>
+                            token outputs:surface
+                        }
+                    }
+                }
+            }
+
+            def Cube "chassis_collision" (
+                apiSchemas = ["NewtonCollisionAPI", "PhysicsCollisionAPI"]
+            )
+            {
+                float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+                uniform token purpose = "guide"
+                double size = 1
+                quatf xformOp:orient = (1, 0, 0, 0)
+                float3 xformOp:scale = (0.266, 0.266, 0.094)
+                double3 xformOp:translate = (-0.064, 0, 0.057)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+            }
+
+            def Sphere "caster_right_collision" (
+                apiSchemas = ["NewtonCollisionAPI", "MaterialBindingAPI", "PhysicsCollisionAPI"]
+            )
+            {
+                float3[] extent = [(-0.004763, -0.004763, -0.004763), (0.004763, 0.004763, 0.004763)]
+                rel material:binding:physics = </waffle/PhysicsMaterials/caster_ball> (
+                    bindMaterialAs = "strongerThanDescendants"
+                )
+                uniform token purpose = "guide"
+                double radius = 0.004763
+                quatf xformOp:orient = (1, 0, 0, 0)
+                float3 xformOp:scale = (1, 1, 1)
+                double3 xformOp:translate = (-0.177, -0.064, 0.004763)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+            }
+
+            def Sphere "caster_left_collision" (
+                apiSchemas = ["NewtonCollisionAPI", "MaterialBindingAPI", "PhysicsCollisionAPI"]
+            )
+            {
+                float3[] extent = [(-0.004763, -0.004763, -0.004763), (0.004763, 0.004763, 0.004763)]
+                rel material:binding:physics = </waffle/PhysicsMaterials/caster_ball> (
+                    bindMaterialAs = "strongerThanDescendants"
+                )
+                uniform token purpose = "guide"
+                double radius = 0.004763
+                quatf xformOp:orient = (1, 0, 0, 0)
+                float3 xformOp:scale = (1, 1, 1)
+                double3 xformOp:translate = (-0.177, 0.064, 0.004763)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+            }
+
+            def Cube "lidar_collision" (
+                apiSchemas = ["NewtonCollisionAPI", "PhysicsCollisionAPI"]
+            )
+            {
+                float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+                uniform token purpose = "guide"
+                double size = 1
+                quatf xformOp:orient = (0.9998469, 0, 0, 0.017499292)
+                float3 xformOp:scale = (0.0397, 0.0397, 0.034)
+                double3 xformOp:translate = (-0.0212, 0, 0.1285)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+            }
+        }
+    }
+
+    def Scope "Physics"
+    {
+        def PhysicsRevoluteJoint "wheel_left_joint" (
+            apiSchemas = ["PhysxJointAPI", "PhysicsDriveAPI:angular", "PhysicsJointStateAPI:angular", "IsaacJointAPI"]
+        )
+        {
+            float drive:angular:physics:damping = 0.000715585
+            float drive:angular:physics:maxForce = 3
+            float drive:angular:physics:stiffness = 0
+            uniform token physics:axis = "Z"
+            rel physics:body0 = </waffle/Geometry/base_footprint>
+            rel physics:body1 = </waffle/Geometry/base_footprint/wheel_left_link>
+            point3f physics:localPos0 = (0, 0.144, 0.033)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (0.7073883, -0.7068252, 0, 0)
+            quatf physics:localRot1 = (1, 0, 0, 0)
+            float physxJoint:armature = 0.002
+            float physxJoint:maxJointVelocity = 462
+        }
+
+        def PhysicsRevoluteJoint "wheel_right_joint" (
+            apiSchemas = ["PhysxJointAPI", "PhysicsDriveAPI:angular", "PhysicsJointStateAPI:angular", "IsaacJointAPI"]
+        )
+        {
+            float drive:angular:physics:damping = 0.000715585
+            float drive:angular:physics:maxForce = 3
+            float drive:angular:physics:stiffness = 0
+            uniform token physics:axis = "Z"
+            rel physics:body0 = </waffle/Geometry/base_footprint>
+            rel physics:body1 = </waffle/Geometry/base_footprint/wheel_right_link>
+            point3f physics:localPos0 = (0, -0.144, 0.033)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (0.7073883, -0.7068252, 0, 0)
+            quatf physics:localRot1 = (1, 0, 0, 0)
+            float physxJoint:armature = 0.002
+            float physxJoint:maxJointVelocity = 462
+        }
+    }
+
+    def Scope "Materials"
+    {
+    }
+
+    def Scope "VisualMaterials"
+    {
+    }
+
+    def "PhysicsMaterials"
+    {
+        def Material "caster_ball" (
+            apiSchemas = ["PhysxMaterialAPI", "PhysicsMaterialAPI"]
+        )
+        {
+            float physics:dynamicFriction = 0.08
+            float physics:restitution = 0
+            float physics:staticFriction = 0.1
+            uniform token physxMaterial:frictionCombineMode = "min"
+        }
+
+        def Material "wheel_rubber" (
+            apiSchemas = ["PhysxMaterialAPI", "PhysicsMaterialAPI"]
+        )
+        {
+            float physics:dynamicFriction = 0.8
+            float physics:restitution = 0
+            float physics:staticFriction = 0.9
+            uniform token physxMaterial:frictionCombineMode = "max"
+        }
+    }
+}
+

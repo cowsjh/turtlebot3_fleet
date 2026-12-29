@@ -9,6 +9,7 @@ TurtleBot3 Waffle Pi 편대 주행 레포. 로봇마다 라즈베리 파이에�
 | [`ros_ws/`](ros_ws/README.md) | ROS 2 Lyrical 패키지와 켜고 끄는 스크립트 |
 | [`firmware/`](firmware/README.md) | OpenCR 펌웨어 빌드·업로드 |
 | `maps/` | Nav2 map |
+| [`sim/`](sim/README.md) | Isaac Sim에서 여러 대 돌려 보기 (PC 전용) |
 
 ## 시작
 
