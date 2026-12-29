@@ -1,7 +1,6 @@
 #!/usr/bin/env bash
 # Robot bringup + Nav2 with the team's Fast DDS profile: ros_ws/start.sh [robot.launch.py args]
-#   ros_ws/start.sh                 robot without the arm, then Nav2 with maps/arena_1216_final.yaml
-#   ros_ws/start.sh arm:=true       robot with the arm
+#   ros_ws/start.sh                 bringup, then Nav2 with maps/arena_1216_final.yaml
 #   ros_ws/start.sh map:=<yaml>     another map
 #   ros_ws/start.sh map:=none       bringup only, no Nav2
 #

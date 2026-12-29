@@ -7,10 +7,6 @@ controller_manager:
       type: diff_drive_controller/DiffDriveController
     imu_broadcaster:
       type: imu_sensor_broadcaster/IMUSensorBroadcaster
-    arm_controller:
-      type: joint_trajectory_controller/JointTrajectoryController
-    gripper_controller:
-      type: joint_trajectory_controller/JointTrajectoryController
 
 diff_drive_controller:
   ros__parameters:
@@ -33,13 +29,3 @@ imu_broadcaster:
   ros__parameters:
     frame_id: imu_link
     sensor_name: imu
-arm_controller:
-  ros__parameters:
-    joints: [joint1, joint2, joint3, joint4]
-    command_interfaces: [position]
-    state_interfaces: [position, velocity]
-gripper_controller:
-  ros__parameters:
-    joints: [gripper_left_joint]
-    command_interfaces: [position]
-    state_interfaces: [position, velocity]

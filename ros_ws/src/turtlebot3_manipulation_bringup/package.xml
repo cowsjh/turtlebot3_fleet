@@ -22,12 +22,10 @@
   <exec_depend>turtlebot3_manipulation_description</exec_depend>
   <exec_depend>xacro</exec_depend>
   <exec_depend>coin_d4_driver</exec_depend>
-  <exec_depend>realsense2_camera</exec_depend>
   <exec_depend>turtlebot3_manipulation_hardware</exec_depend>
   <exec_depend>nav2_bringup</exec_depend>
   <exec_depend>nav2_common</exec_depend>
   <exec_depend>rclpy</exec_depend>
-  <exec_depend>trajectory_msgs</exec_depend>
   <exec_depend>geometry_msgs</exec_depend>
   <exec_depend>sensor_msgs</exec_depend>
   <export>

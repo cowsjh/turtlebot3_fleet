@@ -72,28 +72,6 @@ constexpr uint8_t LEFT = 0;
 constexpr uint8_t RIGHT = 1;
 }  // namespace wheels
 
-namespace joints
-{
-constexpr int32_t MIN_TICK = 0;
-constexpr int32_t MAX_TICK = 4096;
-
-constexpr double MIN_RADIAN = -M_PI;
-constexpr double MAX_RADIAN = M_PI;
-
-constexpr uint8_t JOINT1 = 0;
-constexpr uint8_t JOINT2 = 1;
-constexpr uint8_t JOINT3 = 2;
-constexpr uint8_t JOINT4 = 3;
-
-constexpr double RPM_TO_RAD_PER_SEC = 0.104719755;
-}  // namespace joints
-
-namespace grippers
-{
-constexpr double RAD_TO_METER = -0.015;
-constexpr int16_t GOAL_CURRENT = 80;
-}  // namespace grippers
-
 enum SOUND
 {
   DESCENDING = 0,

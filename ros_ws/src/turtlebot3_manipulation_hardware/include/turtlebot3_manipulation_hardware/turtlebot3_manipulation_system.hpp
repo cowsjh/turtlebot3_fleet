@@ -80,19 +80,10 @@ private:
   uint32_t baud_rate_;
   uint8_t heartbeat_;
   bool active_{false};
-  bool arm_{true};  // from the URDF: false when it has only the two wheel joints
-
-  std::array<int32_t, 4> joints_acceleration_;
-  std::array<int32_t, 4> joints_velocity_;
-
-  int32_t gripper_acceleration_;
-  int32_t gripper_velocity_;
 
   std::unique_ptr<OpenCR> opencr_;
 
   std::vector<double> dxl_wheel_commands_;
-  std::vector<double> dxl_joint_commands_;
-  std::vector<double> dxl_gripper_commands_;
 
   std::vector<double> dxl_positions_;
   std::vector<double> dxl_velocities_;
