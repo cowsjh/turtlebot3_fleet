@@ -198,7 +198,8 @@ local_costmap:
       width: 2
       height: 2
       resolution: 0.05
-      footprint: "[[-0.205,-0.16],[0.125,-0.16],[0.125,0.16],[-0.205,0.16]]"
+      # URDF body and wheels: x -0.197..0.077, y +-0.153, plus about 8 mm margin
+      footprint: "[[-0.205,-0.16],[0.085,-0.16],[0.085,0.16],[-0.205,0.16]]"
       plugins: ["voxel_layer", "inflation_layer"]
       filters: ["keepout_filter"]
       keepout_filter:
