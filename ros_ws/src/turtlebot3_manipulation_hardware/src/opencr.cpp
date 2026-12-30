@@ -122,9 +122,9 @@ opencr::Battery OpenCR::get_battery()
     opencr_control_table.battery_voltage.address,
     opencr_control_table.battery_voltage.length);
 
-  battery.percentage = 0.01 * get_data<int32_t>(
-    opencr_control_table.battery_percentage.address,
-    opencr_control_table.battery_percentage.length);
+  // 0..1 as in sensor_msgs/BatteryState, 3 cells of 3.5..4.1 V as in the firmware. Not read from the
+  // firmware: its value stops changing below 10.5 V and exceeds 100 % on a full battery.
+  battery.percentage = std::clamp((battery.voltage - 10.5) / (12.3 - 10.5), 0.0, 1.0);
 
   battery.voltage <= 7.0 ? battery.present = false : battery.present = true;
 

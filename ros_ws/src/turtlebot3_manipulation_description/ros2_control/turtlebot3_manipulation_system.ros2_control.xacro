@@ -49,10 +49,10 @@
           </state_interface>
         </sensor>
         <sensor name="battery">
-          <state_interface name="voltage">
+          <state_interface name="battery_voltage">
             <param name="initial_value">0.0</param>
           </state_interface>
-          <state_interface name="percentage">
+          <state_interface name="battery_percentage">
             <param name="initial_value">0.0</param>
           </state_interface>
           <state_interface name="design_capacity">

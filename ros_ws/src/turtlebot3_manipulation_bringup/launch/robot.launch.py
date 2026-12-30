@@ -53,7 +53,7 @@ def start(context):
         Node(package='controller_manager', executable='ros2_control_node', parameters=[config]),
     ]
     if mode == 'hardware':
-        controllers.append('imu_broadcaster')
+        controllers += ['imu_broadcaster', 'battery_state_broadcaster']
         nodes.extend([
             Node(package='coin_d4_driver', executable='single_coin_d4_node',
                  parameters=[str(Path(share('coin_d4_driver')) / 'params/single_lidar_node.yaml'),
@@ -62,7 +62,8 @@ def start(context):
     spawner = Node(package='controller_manager', executable='spawner',
                    arguments=[*controllers, '--param-file', config, '--activate-as-group', '--switch-timeout', '120',
                                  '--controller-ros-args',
-                                 '-r /diff_drive_controller/cmd_vel:=/cmd_vel -r /diff_drive_controller/odom:=/odom -r /imu_broadcaster/imu:=/imu'])
+                                 '-r /diff_drive_controller/cmd_vel:=/cmd_vel -r /diff_drive_controller/odom:=/odom -r /imu_broadcaster/imu:=/imu '
+                                 '-r /battery_state_broadcaster/battery_state:=/battery_state'])
     if arg('map') != 'none':
         nodes.append(navigation_after(spawner, arg('map'), name))
     nodes.append(spawner)

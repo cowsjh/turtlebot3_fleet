@@ -50,3 +50,11 @@ PC에서 특정 로봇을 볼 때:
 ```bash
 WAFFLE_NAME=waffle1 bash -c 'source env.sh; ros2 topic list'
 ```
+
+## 배터리
+
+`/battery_state`(`sensor_msgs/BatteryState`)가 1초에 한 번 나온다. `percentage`는 0~1이고 전압에서 환산한다(10.5 V = 0, 12.3 V = 1). 충전 중인지는 알 수 없다. `mode:=mock`에서는 나오지 않는다.
+
+```bash
+ros2 topic echo --once /battery_state
+```
