@@ -1,0 +1,12 @@
+# Distances are between robot centres, along the driven path. A robot is about 0.29 m long.
+/**:
+  ros__parameters:
+    order: [waffle1, waffle2, waffle3]  # leader first
+    target_gap: 0.60       # m
+    tolerance: 0.10        # m, no correction while standing within this
+    min_safe_gap: 0.42     # m, straight-line distance: closer than this always stops
+    front_timeout: 0.5     # s without news from the robot in front: stop
+    max_speed: 0.24        # m/s, followers; must be above the leader's speed to close a gap
+    leader_speed: 0.15     # m/s
+    gap_gain: 0.8          # 1/s, speed correction per metre of gap error
+    lookahead: 0.25        # m
