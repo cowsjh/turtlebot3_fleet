@@ -1,0 +1,48 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><title>편대 대시보드</title>
+<style>
+:root{color-scheme:light dark;--bg:#f6f7f8;--card:#fff;--ink:#1c2126;--dim:#68727c;--line:#dde1e5;--ok:#1a7f4b;--warn:#a86200;--bad:#c62f2f}
+@media(prefers-color-scheme:dark){:root{--bg:#14171a;--card:#1d2226;--ink:#e8ebee;--dim:#98a2ab;--line:#30373d;--ok:#4fc487;--warn:#e5a33d;--bad:#f27070}}
+*{box-sizing:border-box}body{margin:0;padding:20px;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,sans-serif}
+header{display:flex;gap:12px;align-items:baseline;margin-bottom:16px}h1{font-size:20px;margin:0}#mode{color:var(--dim)}
+main{display:grid;grid-template-columns:minmax(300px,1fr) minmax(280px,440px);gap:16px;align-items:start}
+@media(max-width:800px){main{grid-template-columns:1fr}}
+section{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:14px 16px;margin-bottom:12px}
+h2{font-size:16px;margin:0;display:flex;gap:8px;align-items:center}h2 b{margin-left:auto;font-weight:600}
+i{width:14px;height:14px;border-radius:50%;display:inline-block}
+dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px 16px;margin:12px 0 0}
+dt{color:var(--dim);font-size:13px}dd{margin:0;font-variant-numeric:tabular-nums}
+.bar{height:10px;background:var(--line);border-radius:5px;overflow:hidden;margin-top:12px}.bar div{height:100%}
+.OK{color:var(--ok)}.SLOW{color:var(--warn)}.LOST,.NONE{color:var(--bad)}canvas{width:100%;display:block}
+</style>
+<header><h1>편대 대시보드</h1><span id="mode">연결 중</span></header>
+<main><div id="robots"></div><section><canvas id="map"></canvas></section></main>
+<script>
+const COLORS=['#d9480f','#1971c2','#2b8a3e','#9c36b5'],LINK={OK:'정상',SLOW:'느림',LOST:'끊김',NONE:'수신 없음'},
+GOAL={'no goal':'목표 없음',accepted:'목표 받음',driving:'주행 중',canceling:'취소 중',arrived:'도착',canceled:'취소됨',failed:'실패'};
+const n=(v,d,u='')=>v==null?'–':v.toFixed(d)+u;let map,trails={};
+const css=k=>getComputedStyle(document.documentElement).getPropertyValue(k);
+function card(r,i){const b=r.battery,p=b&&b.percent,item=(k,v)=>`<div><dt>${k}</dt><dd>${v}</dd></div>`;
+ const old=b&&b.age>5;
+ return `<section><h2><i style="background:${COLORS[i%4]}"></i>${r.name}<b class="${r.link}">${LINK[r.link]}</b></h2>
+ <div class="bar"><div style="width:${old?0:p||0}%;background:var(${b&&b.low?'--bad':'--ok'})"></div></div><dl>`
+ +item('배터리',!b?'수신 없음':old?'갱신 끊김':n(p,0,'%')+' · '+n(b.volt,1,'V')+(b.charging?' · 충전 중':b.low?' · 부족':''))
+ +item('상태',GOAL[r.goal]||r.goal)+item('속도',n(Math.abs(r.speed)<.005?0:r.speed,2,' m/s'))+item('앞 로봇과 간격',i?n(r.gap,2,' m'):'선두')
+ +item('odom 수신',n(r.odom_hz,0,' Hz'))+item('가장 긴 공백',n(r.silence,2,'초'))+item('라이다 수신',n(r.scan_hz,1,' Hz'))
+ +(r.ip?item('핑 (95%)',n(r.ping,0,' ms'))+item('패킷 손실',n(r.loss,0,'%'))+item('지연+시계 차이',n(r.delay,0,' ms')):'')
+ +'</dl></section>'}
+function draw(robots){const c=document.getElementById('map'),g=c.getContext('2d'),k=c.clientWidth/map.w*devicePixelRatio;
+ c.width=map.w*k;c.height=map.h*k;g.fillStyle=css('--ink');
+ for(let y=0;y<map.h;y++)for(let x=0;x<map.w;x++)if(map.data[y*map.w+x]<90)g.fillRect(x*k,y*k,k+.5,k+.5);
+ const at=p=>[(p[0]-map.origin[0])/map.res*k,(map.h-(p[1]-map.origin[1])/map.res)*k];
+ robots.forEach((r,i)=>{if(!r.pose)return;const t=trails[r.name]??=[];t.push(r.pose);if(t.length>400)t.shift();
+  g.strokeStyle=g.fillStyle=COLORS[i%4];g.globalAlpha=.5;g.lineWidth=2*devicePixelRatio;g.beginPath();t.forEach(p=>g.lineTo(...at(p)));g.stroke();
+  g.globalAlpha=r.link=='LOST'?.35:1;const[x,y]=at(r.pose),s=.15/map.res*k;g.save();g.translate(x,y);g.rotate(-r.pose[2]);
+  g.beginPath();g.moveTo(s,0);g.lineTo(-s,s*.8);g.lineTo(-s,-s*.8);g.fill();g.restore();g.globalAlpha=1;
+  g.font=12*devicePixelRatio+'px system-ui';const right=x>c.width*.75;g.textAlign=right?'right':'left';g.fillText(r.name,x+(right?-1:1)*s*1.4,y)})}
+async function tick(){const m=document.getElementById('mode');try{
+ if(!map){map=await(await fetch('/map')).json();map.data=Uint8Array.from(atob(map.cells),c=>c.charCodeAt(0))}
+ const s=await(await fetch('/state')).json();m.textContent=(s.mode=='sim'?'시뮬레이션':'실제 로봇')+' · 배터리 부족 기준 '+s.low+'%';
+ document.getElementById('robots').innerHTML=s.robots.map(card).join('');draw(s.robots)}
+ catch(e){m.textContent='대시보드 프로그램이 꺼졌어요'}setTimeout(tick,500)}
+tick()
+</script></html>
