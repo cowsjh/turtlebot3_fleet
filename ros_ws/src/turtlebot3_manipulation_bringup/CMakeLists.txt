@@ -18,6 +18,7 @@ install(
   DIRECTORY launch config rviz
   DESTINATION share/${PROJECT_NAME}
 )
+install(PROGRAMS scripts/bringup_status.py DESTINATION lib/${PROJECT_NAME})
 
 ################################################################################
 # Macro for ament package
