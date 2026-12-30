@@ -28,6 +28,8 @@ source /opt/ros/lyrical/setup.bash && colcon build
 
 인자는 함께 쓸 수 있다.
 
+부품마다 `OK`나 `FAIL`이 나오고, 다 되면 `==== BRINGUP READY ====`가 뜬다. 안 된 것이 있으면 `==== PROBLEMS: ... ====`에 이름이 나온다.
+
 켠 뒤 RViz의 **2D Pose Estimate**로 로봇의 시작 위치를 지정한다.
 
 ## stop.sh: 끄기

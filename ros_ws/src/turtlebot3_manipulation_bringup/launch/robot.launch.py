@@ -50,7 +50,9 @@ def start(context):
         Node(package='robot_state_publisher', executable='robot_state_publisher',
              name=publisher_name(name) if name else None,
              parameters=[{'robot_description': ParameterValue(model, value_type=str)}]),
-        Node(package='controller_manager', executable='ros2_control_node', parameters=[config]),
+        Node(package='controller_manager', executable='ros2_control_node', parameters=[config],
+             # it warns once a second while no cmd_vel comes (the robot at rest)
+             ros_arguments=['--log-level', 'diff_drive_controller:=error']),
     ]
     if mode == 'hardware':
         controllers += ['imu_broadcaster', 'battery_state_broadcaster']
@@ -67,6 +69,8 @@ def start(context):
     if arg('map') != 'none':
         nodes.append(navigation_after(spawner, arg('map'), name))
     nodes.append(spawner)
+    nodes.append(Node(package='turtlebot3_manipulation_bringup', executable='bringup_status.py', output='screen',
+                      parameters=[{'mode': mode, 'nav2': arg('map') != 'none', 'controllers': controllers}]))
     return nodes
 
 
